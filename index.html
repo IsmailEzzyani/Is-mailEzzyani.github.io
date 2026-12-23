@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio d'Ismail Ezzyani — Développeur Full Stack. Fintech, SaaS restaurant, IA locale, WordPress. Next.js, FastAPI, PHP, Docker." />
+  <meta name="author" content="Ismail Ezzyani" />
+
+  <title data-i18n="page.title">Ismail Ezzyani — Développeur Full Stack</title>
+
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+      document.documentElement.lang = localStorage.getItem('lang') || 'fr';
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="logo">
+        <span class="logo-mark">IE</span>
+        <span class="logo-text">Ismail<span class="accent">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about" data-i18n="nav.about">À propos</a>
+        <a href="#skills" data-i18n="nav.skills">Compétences</a>
+        <a href="#experience" data-i18n="nav.experience">Expérience</a>
+        <a href="#projects" data-i18n="nav.projects">Projets</a>
+        <a href="#education" data-i18n="nav.education">Formation</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="icon-btn lang-btn" aria-label="Switch language">EN</button>
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Changer de thème">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="hero-glow g1"></div>
+      <div class="hero-glow g2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-main">
+        <div class="hero-status reveal" data-i18n="hero.status">Ouvert aux opportunités</div>
+
+        <p class="hero-eyebrow reveal" style="--d:.05s" data-i18n="hero.eyebrow">👋 Bonjour, je m'appelle</p>
+
+        <h1 class="hero-title reveal" style="--d:.1s">
+          Ismail <span class="name-serif">Ezzyani</span><span class="accent">.</span>
+        </h1>
+
+        <h2 class="hero-role reveal" style="--d:.16s" data-i18n="hero.role">Développeur Full Stack</h2>
+
+        <p class="hero-bio reveal" style="--d:.22s" data-i18n="hero.bio">
+          Je conçois et développe des applications web fiables et orientées utilisateur,
+          du back-end à l'interface. Passionné par les architectures propres, les API REST
+          et les projets qui ont un impact réel.
+        </p>
+
+        <div class="hero-cta reveal" style="--d:.28s">
+          <a href="#projects" class="btn btn-primary" data-i18n="hero.cta.projects">Voir mes projets</a>
+          <a href="cv.pdf" class="btn btn-ghost" download data-i18n="hero.cta.cv">Télécharger mon CV</a>
+        </div>
+
+        <div class="hero-meta reveal" style="--d:.34s">
+          <span class="meta-item">
+            <span class="meta-dot"></span>
+            <span data-i18n="hero.meta.loc">Salé, Maroc</span>
+          </span>
+          <span class="meta-item">
+            <span class="meta-label" data-i18n="hero.meta.time">Heure locale</span>
+            <b id="local-time">--:--</b>
+          </span>
+        </div>
+
+        <div class="hero-socials reveal" style="--d:.4s">
+          <a href="https://github.com/IsmailEzzyani" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a href="mailto:ismail.ezzyani.03@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </a>
+          <a href="tel:+212771470511" aria-label="Téléphone">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:.2s" aria-hidden="true">
+        <div class="orb-ring r1"></div>
+        <div class="orb-ring r2"></div>
+        <div class="orb-ring r3"></div>
+        <div class="orb-dot"></div>
+        <div class="orb-core">
+          <span class="orb-monogram">IE</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-indicator" aria-label="Descendre">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Next.js</span><i>✦</i><span>TypeScript</span><i>✦</i><span>FastAPI</span><i>✦</i><span>PHP</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Supabase</span><i>✦</i><span>Docker</span><i>✦</i><span>React</span><i>✦</i><span>Tailwind</span><i>✦</i><span>Ollama</span><i>✦</i><span>Stripe</span><i>✦</i><span>WordPress</span><i>✦</i><span>Playwright</span><i>✦</i><span>Web Audio</span><i>✦</i>
+      </div>
+      <div class="marquee-group">
+        <span>Next.js</span><i>✦</i><span>TypeScript</span><i>✦</i><span>FastAPI</span><i>✦</i><span>PHP</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Supabase</span><i>✦</i><span>Docker</span><i>✦</i><span>React</span><i>✦</i><span>Tailwind</span><i>✦</i><span>Ollama</span><i>✦</i><span>Stripe</span><i>✦</i><span>WordPress</span><i>✦</i><span>Playwright</span><i>✦</i><span>Web Audio</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== À PROPOS ===== -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">
+          <span class="section-tag" data-i18n="about.tag">01 — À propos</span>
+          <span class="sec-rule"></span>
+        </div>
+        <h2 class="section-title" data-i18n="about.title">Qui suis-je ?</h2>
+      </div>
+
+      <div class="about-bento">
+        <div class="about-text reveal">
+          <p data-i18n="about.p1">
+            Je suis <strong>Ismail Ezzyani</strong>, développeur full stack basé à Salé, Maroc.
+            Je me spécialise dans la conception d'applications web complètes, avec une attention
+            particulière portée à la qualité du code, à l'expérience utilisateur et à la fiabilité
+            des systèmes que je livre.
+          </p>
+          <p data-i18n="about.p2">
+            Mon parcours m'a permis de toucher à l'ensemble du cycle de vie d'un projet :
+            cadrage, développement back-end et front-end, conception d'API REST, tests,
+            déploiement et documentation. J'ai notamment construit une plateforme bancaire
+            multi-devises (<strong>P.R.A.C</strong>), un SaaS restaurant (<strong>TableGift</strong>)
+            et une équipe d'agents IA locaux (<strong>AI Dev Squad</strong>) — trois projets
+            qui couvrent fintech, produit et IA.
+          </p>
+          <p data-i18n="about.p3">
+            En dehors du code, je m'intéresse à l'architecture logicielle, aux outils
+            d'automatisation et à tout ce qui permet de construire des produits utiles
+            et bien pensés.
+          </p>
+        </div>
+
+        <div class="about-card reveal" style="--d:.1s">
+          <div class="about-card-item">
+            <span class="about-icon">📍</span>
+            <div>
+              <div class="about-label" data-i18n="about.loc.label">Localisation</div>
+              <div class="about-value" data-i18n="about.loc.value">Hay Salam, Salé, Maroc</div>
+            </div>
+          </div>
+          <div class="about-card-item">
+            <span class="about-icon">🎓</span>
+            <div>
+              <div class="about-label" data-i18n="about.edu.label">Formation</div>
+              <div class="about-value" data-i18n="about.edu.value">Technicien Spécialisé Développement Informatique</div>
+            </div>
+          </div>
+          <div class="about-card-item">
+            <span class="about-icon">💼</span>
+            <div>
+              <div class="about-label" data-i18n="about.status.label">Statut</div>
+              <div class="about-value" data-i18n="about.status.value">Ouvert aux opportunités</div>
+            </div>
+          </div>
+          <div class="about-card-item">
+            <span class="about-icon">🌐</span>
+            <div>
+              <div class="about-label" data-i18n="about.lang.label">Langues</div>
+              <div class="about-value" data-i18n="about.lang.value">Français, Anglais, Arabe</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat reveal">
+            <span class="stat-num">07</span>
+            <span class="stat-label" data-i18n="about.stat1.label">Projets publiés</span>
+          </div>
+          <div class="stat reveal" style="--d:.06s">
+            <span class="stat-num">15+</span>
+            <span class="stat-label" data-i18n="about.stat2.label">Technologies</span>
+          </div>
+          <div class="stat reveal" style="--d:.12s">
+            <span class="stat-num">03</span>
+            <span class="stat-label" data-i18n="about.stat3.label">Langues parlées</span>
+          </div>
+          <div class="stat reveal" style="--d:.18s">
+            <span class="stat-num">02</span>
+            <span class="stat-label" data-i18n="about.stat4.label">Années de formation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPÉTENCES ===== -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">
+          <span class="section-tag" data-i18n="skills.tag">02 — Compétences</span>
+          <span class="sec-rule"></span>
+        </div>
+        <h2 class="section-title" data-i18n="skills.title">Ce que je maîtrise</h2>
+        <p class="section-subtitle" data-i18n="skills.subtitle">Des outils choisis pour livrer des produits fiables.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">⚙️</div>
+          <h3 data-i18n="skills.g1">Back-end</h3>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">PHP</span>
+            <span class="tag">Next.js API</span>
+            <span class="tag">REST API</span>
+            <span class="tag">SQLAlchemy</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Supabase</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" style="--d:.06s">
+          <div class="skill-icon">🎨</div>
+          <h3 data-i18n="skills.g2">Front-end</h3>
+          <div class="skill-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Vite</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" style="--d:.12s">
+          <div class="skill-icon">🛠️</div>
+          <h3 data-i18n="skills.g3">Outils & DevOps</h3>
+          <div class="skill-tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Docker</span>
+            <span class="tag">WordPress</span>
+            <span class="tag">WooCommerce</span>
+            <span class="tag">Vitest</span>
+            <span class="tag">Playwright</span>
+            <span class="tag">Pytest</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" style="--d:.18s">
+          <div class="skill-icon">🧠</div>
+          <h3 data-i18n="skills.g4">IA & Sécurité</h3>
+          <div class="skill-tags">
+            <span class="tag">Ollama</span>
+            <span class="tag">Claude API</span>
+            <span class="tag">TOTP 2FA</span>
+            <span class="tag">Row-Level Security</span>
+            <span class="tag">Stripe</span>
+            <span class="tag">Web Audio API</span>
+            <span class="tag">YIN</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPÉRIENCE ===== -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">
+          <span class="section-tag" data-i18n="exp.tag">03 — Expérience</span>
+          <span class="sec-rule"></span>
+        </div>
+        <h2 class="section-title" data-i18n="exp.title">Parcours professionnel</h2>
+      </div>
+
+      <div class="tl">
+        <div class="tl-item reveal">
+          <div class="tl-num">01</div>
+          <div class="tl-body">
+            <div class="timeline-head">
+              <h3 data-i18n="exp.job">Développeur Full Stack — Stagiaire</h3>
+              <span class="timeline-date" data-i18n="exp.date">2 mois</span>
+            </div>
+            <div class="timeline-company">Bayoussef Media Sarl</div>
+            <p data-i18n="exp.desc">
+              Développement du plugin WordPress/WooCommerce officiel Manajeni Connector :
+              connexion à l'API Manajeni (catalogue, commandes, réservations), shortcode
+              recrutement pour afficher les offres d'emploi avec recherche et pagination,
+              mode développement avec client simulé, et documentation technique.
+            </p>
+            <div class="skill-tags">
+              <span class="tag tag-sm">WordPress</span>
+              <span class="tag tag-sm">WooCommerce</span>
+              <span class="tag tag-sm">PHP</span>
+              <span class="tag tag-sm">REST API</span>
+              <span class="tag tag-sm">JavaScript</span>
+              <span class="tag tag-sm">MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJETS ===== -->
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">
+          <span class="section-tag" data-i18n="proj.tag">04 — Projets</span>
+          <span class="sec-rule"></span>
+        </div>
+        <h2 class="section-title" data-i18n="proj.title">Sélection de projets</h2>
+        <p class="section-subtitle" data-i18n="proj.subtitle">Quelques projets concrets qui montrent ma façon de travailler.</p>
+      </div>
+
+      <h3 class="subhead reveal" data-i18n="proj.featured.title">Projets à la une</h3>
+
+      <div class="projects-featured">
+
+        <!-- TableGift / Scan-me -->
+        <article class="pcard pcard--hero reveal" style="--c1:#3a5bff; --c2:#00c2ff">
+          <div class="pcard-art">
+            <span class="pcard-glyph">📱</span>
+            <span class="pcard-num">01</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-meta">
+              <span data-i18n="badge.solo">Solo</span>
+              <span class="pdot">·</span>
+              <span>2026</span>
+              <span class="pbadge" data-i18n="badge.pilot">Pilot-ready</span>
+            </div>
+            <h3 class="pcard-title" data-i18n="proj.1.title">TableGift — Scan-me</h3>
+            <p class="pcard-desc" data-i18n="proj.1.desc">
+              Plateforme SaaS complète pour restaurant : QR sur table, menu multilingue
+              avec IA, paiement à table, gift welcome OTP, feedback, wallet client,
+              referral et dashboard manager. Trois interfaces (client, staff, admin),
+              sécurité RLS, jobs de fond et suite Playwright.
+            </p>
+            <div class="pcard-tags">
+              <span class="tag tag-sm">Next.js</span>
+              <span class="tag tag-sm">TypeScript</span>
+              <span class="tag tag-sm">Supabase</span>
+              <span class="tag tag-sm">Tailwind</span>
+              <span class="tag tag-sm">Claude API</span>
+              <span class="tag tag-sm">Docker</span>
+            </div>
+            <div class="pcard-foot">
+              <a class="plink" href="https://github.com/IsmailEzzyani/Scan-me" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="proj.view">Voir sur GitHub</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- P.R.A.C -->
+        <article class="pcard reveal" style="--c1:#7c5cff; --c2:#d946ef">
+          <div class="pcard-art">
+            <span class="pcard-glyph">💳</span>
+            <span class="pcard-num">02</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-meta">
+              <span data-i18n="badge.solo">Solo</span>
+              <span class="pdot">·</span>
+              <span>2026</span>
+              <span class="pbadge" data-i18n="badge.mvp">MVP</span>
+            </div>
+            <h3 class="pcard-title" data-i18n="proj.2.title">P.R.A.C — Banque multi-devises</h3>
+            <p class="pcard-desc" data-i18n="proj.2.desc">
+              Plateforme bancaire multi-devises avec « conversion invisible » : wallet
+              USD/EUR/GBP, virements P2P avec vérification RIB, conversion atomique,
+              Stripe Connect Express, 2FA TOTP, rate limiting exponentiel, backups
+              automatisés et CI/CD.
+            </p>
+            <div class="pcard-tags">
+              <span class="tag tag-sm">PHP</span>
+              <span class="tag tag-sm">MySQL</span>
+              <span class="tag tag-sm">Stripe</span>
+              <span class="tag tag-sm">TOTP 2FA</span>
+              <span class="tag tag-sm">GitHub Actions</span>
+            </div>
+            <div class="pcard-foot">
+              <a class="plink" href="https://github.com/IsmailEzzyani/P.R.A.C" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="proj.view">Voir sur GitHub</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- School Management System -->
+        <article class="pcard reveal" style="--c1:#f59e0b; --c2:#fb7185">
+          <div class="pcard-art">
+            <span class="pcard-glyph">🎓</span>
+            <span class="pcard-num">03</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-meta">
+              <span data-i18n="badge.solo">Solo</span>
+              <span class="pdot">·</span>
+              <span>2026</span>
+              <span class="pbadge" data-i18n="badge.prod">Production</span>
+            </div>
+            <h3 class="pcard-title" data-i18n="proj.3.title">School Management System</h3>
+            <p class="pcard-desc" data-i18n="proj.3.desc">
+              Application full-stack de gestion scolaire avec trois rôles (Étudiant,
+              Enseignant, Admin) : inscriptions en 2 étapes, notes, moyennes pondérées,
+              promotion idempotente, emplois du temps et notifications. JWT, rôles
+              isolés et suite pytest.
+            </p>
+            <div class="pcard-tags">
+              <span class="tag tag-sm">React</span>
+              <span class="tag tag-sm">TypeScript</span>
+              <span class="tag tag-sm">FastAPI</span>
+              <span class="tag tag-sm">PostgreSQL</span>
+              <span class="tag tag-sm">Pytest</span>
+            </div>
+            <div class="pcard-foot">
+              <a class="plink" href="https://github.com/IsmailEzzyani/School-Management-System" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="proj.view">Voir sur GitHub</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <h3 class="subhead reveal" data-i18n="proj.more.title">Autres projets</h3>
+
+      <div class="pgrid">
+
+        <!-- AI Dev Squad -->
+        <article class="pcard pcard--mini reveal" style="--c1:#06b6d4; --c2:#3b82f6">
+          <div class="pcard-art">
+            <span class="pcard-glyph">🤖</span>
+            <span class="pcard-num">04</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-meta">
+              <span data-i18n="badge.solo">Solo</span>
+              <span class="pdot">·</span>
+              <span>2026</span>
+            </div>
+            <h3 class="pcard-title" data-i18n="proj.4.title">AI Dev Squad — team-agents</h3>
+            <p class="pcard-desc" data-i18n="proj.4.desc">
+              Équipe d'agents IA locale et offline qui planifie, code, review et livre
+              des projets dans n'importe quel langage. Cinq agents spécialisés :
+              Architect, Interface Dev, Core & Systems, QA & Reviewer, Build & Run.
+              Workspace réel avec apply de diff, terminal et export ZIP.
+            </p>
+            <div class="pcard-tags">
+              <span class="tag tag-sm">PHP</span>
+              <span class="tag tag-sm">Ollama</span>
+              <span class="tag tag-sm">JavaScript</span>
+              <span class="tag tag-sm">Qwen</span>
+            </div>
+            <div class="pcard-foot">
+              <a class="plink" href="https://github.com/IsmailEzzyani/team-agents" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="proj.view">Voir sur GitHub</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mentor -->
+        <article class="pcard pcard--mini reveal" style="--c1:#f43f5e; --c2:#fb923c">
+          <div class="pcard-art">
+            <span class="pcard-glyph">🎵</span>
+            <span class="pcard-num">05</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-meta">
+              <span data-i18n="badge.solo">Solo</span>
+              <span class="pdot">·</span>
+              <span>2026</span>
+            </div>
+            <h3 class="pcard-title" data-i18n="proj.5.title">Mentor — Coach musical</h3>
+            <p class="pcard-desc" data-i18n="proj.5.desc">
+              Application web temps réel qui écoute l'instrument via le microphone,
+              détecte la hauteur (YIN), suit une partition et affiche un feedback
+              vert/rouge en direct. Gamification : étoiles, XP, streak et 20–30 morceaux.
+            </p>
+            <div class="pcard-tags">
+              <span class="tag tag-sm">TypeScript</span>
+              <span class="tag tag-sm">Vite</span>
+              <span class="tag tag-sm">Web Audio</span>
+              <span class="tag tag-sm">OSMD</span>
+            </div>
+            <div class="pcard-foot">
+              <a class="plink" href="https://github.com/IsmailEzzyani/Mentor" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="proj.view">Voir sur GitHub</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Manajeni Connector -->
+        <article class="pcard pcard--mini reveal" style="--c1:#14b8a6; --c2:#22c55e">
+          <div class="pcard-art">
+            <span class="pcard-glyph">🧩</span>
+            <span class="pcard-num">06</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-meta">
+              <span class="pbadge pbadge--team" data-i18n="badge.team">Équipe</span>
+              <span class="pdot">·</span>
+              <span>2026</span>
+            </div>
+            <h3 class="pcard-title" data-i18n="proj.6.title">Manajeni Connector</h3>
+            <p class="pcard-desc" data-i18n="proj.6.desc">
+              Plugin WordPress/WooCommerce officiel qui connecte WordPress à
+              l'écosystème Manajeni : catalogue, commandes, réservations et
+              synchronisation. Shortcode recrutement pour afficher les offres
+              d'emploi avec recherche et pagination.
+            </p>
+            <div class="pcard-tags">
+              <span class="tag tag-sm">WordPress</span>
+              <span class="tag tag-sm">WooCommerce</span>
+              <span class="tag tag-sm">PHP</span>
+              <span class="tag tag-sm">REST API</span>
+            </div>
+            <div class="pcard-foot">
+              <a class="plink" href="https://github.com/bayoussefmedia/manajeni-wordpress-plugin" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="proj.view">Voir sur GitHub</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Wealthome -->
+        <article class="pcard pcard--mini reveal" style="--c1:#6366f1; --c2:#38bdf8">
+          <div class="pcard-art">
+            <span class="pcard-glyph">🏠</span>
+            <span class="pcard-num">07</span>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-meta">
+              <span class="pbadge pbadge--team" data-i18n="badge.team">Équipe</span>
+              <span class="pdot">·</span>
+              <span>2026</span>
+            </div>
+            <h3 class="pcard-title" data-i18n="proj.7.title">Wealthome</h3>
+            <p class="pcard-desc" data-i18n="proj.7.desc">
+              Système de gestion immobilière premium : landing page, filtres
+              dynamiques, système d'enquête, dashboard admin avec gestion des
+              propriétés et statuts, API interne sécurisée par PDO et bcrypt.
+            </p>
+            <div class="pcard-tags">
+              <span class="tag tag-sm">PHP</span>
+              <span class="tag tag-sm">MySQL</span>
+              <span class="tag tag-sm">PDO</span>
+              <span class="tag tag-sm">JavaScript</span>
+            </div>
+            <div class="pcard-foot">
+              <a class="plink" href="https://github.com/ilyass2002gb/Wealthome" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="proj.view">Voir sur GitHub</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="projects-footer reveal">
+        <a href="https://github.com/IsmailEzzyani?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="proj.all">
+          Voir tous les dépôts GitHub →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORMATION ===== -->
+  <section id="education" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">
+          <span class="section-tag" data-i18n="edu.tag">05 — Formation</span>
+          <span class="sec-rule"></span>
+        </div>
+        <h2 class="section-title" data-i18n="edu.title">Mon parcours académique</h2>
+      </div>
+
+      <div class="tl">
+        <div class="tl-item reveal">
+          <div class="tl-num">01</div>
+          <div class="tl-body">
+            <div class="timeline-head">
+              <h3 data-i18n="edu.1.title">Technicien Spécialisé Développement Informatique</h3>
+              <span class="timeline-date">2024 — 2026</span>
+            </div>
+            <p data-i18n="edu.1.desc">
+              Formation approfondie en développement full-stack : algorithmique,
+              bases de données, architectures web, API REST, frameworks front-end
+              et back-end, gestion de version avec Git et méthodologies agiles.
+            </p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" style="--d:.08s">
+          <div class="tl-num">02</div>
+          <div class="tl-body">
+            <div class="timeline-head">
+              <h3 data-i18n="edu.2.title">Formation en Logistique</h3>
+              <span class="timeline-date">12/2022 — 02/2023</span>
+            </div>
+            <p data-i18n="edu.2.desc">
+              Découverte des processus logistiques, de la gestion des flux et
+              de l'organisation opérationnelle. Une expérience qui m'a apporté
+              rigueur et compréhension des enjeux business.
+            </p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" style="--d:.16s">
+          <div class="tl-num">03</div>
+          <div class="tl-body">
+            <div class="timeline-head">
+              <h3 data-i18n="edu.3.title">Baccalauréat — Sciences Physiques</h3>
+              <span class="timeline-date">2021</span>
+            </div>
+            <p data-i18n="edu.3.desc">
+              Formation scientifique axée sur la logique, la résolution de problèmes
+              et la rigueur analytique — des bases qui m'accompagnent encore aujourd'hui
+              dans le développement logiciel.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="contact-inner reveal">
+        <span class="section-tag" data-i18n="contact.tag">06 — Contact</span>
+        <h2 class="contact-title">
+          <span data-i18n="contact.title">Travaillons ensemble</span><span class="accent">.</span>
+        </h2>
+        <p class="contact-text" data-i18n="contact.text">
+          Je suis actuellement ouvert aux opportunités en tant que développeur full stack.
+          N'hésitez pas à me contacter pour discuter d'un projet, d'un poste ou simplement
+          pour échanger.
+        </p>
+
+        <a class="contact-mail" href="mailto:ismail.ezzyani.03@gmail.com">
+          ismail.ezzyani.03@gmail.com
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <div class="contact-actions">
+          <a href="mailto:ismail.ezzyani.03@gmail.com" class="btn btn-primary" data-i18n="contact.email">Envoyer un email</a>
+          <a href="https://github.com/IsmailEzzyani" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="contact.github">Voir mon GitHub</a>
+        </div>
+
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <span class="about-icon">📱</span>
+            <a href="tel:+212771470511">+212 771 470 511</a>
+          </div>
+          <div class="contact-info-item">
+            <span class="about-icon">📍</span>
+            <span data-i18n="contact.loc">Hay Salam, Salé, Maroc</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year"></span> <span data-i18n="footer.rights">Ismail Ezzyani — Tous droits réservés.</span></p>
+      <p class="footer-note" data-i18n="footer.note">Développé avec ❤️ par Ismail Ezzyani.</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Retour en haut">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script src="main.js?v=2"></script>
+</body>
+</html>
